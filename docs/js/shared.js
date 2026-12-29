@@ -1,6 +1,6 @@
 export const PROJECT_ID = "tongqu-signup";
 /** Firebase 網頁設定裡的 apiKey。它只用來識別專案，不是密碼；資料由安全規則保護。 */
-export const API_KEY = "TODO_FIREBASE_API_KEY";
+export const API_KEY = "AIzaSyCqvkStWfhmeSyPRrPkdexVsXdBcYfSFII";
 export const DOCUMENTS = `projects/${PROJECT_ID}/databases/(default)/documents`;
 export const FIRESTORE = "https://firestore.googleapis.com/v1/";
 
