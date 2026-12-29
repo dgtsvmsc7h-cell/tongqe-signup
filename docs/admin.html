@@ -2,12 +2,14 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#b6442c">
   <title>登錄名單｜童趣探索館</title>
-  <link rel="icon" href="/assets/icon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="admin">
   <main>
@@ -44,6 +46,6 @@
       </div>
     </section>
   </main>
-  <script type="module" src="/js/admin.js"></script>
+  <script type="module" src="js/admin.js"></script>
 </body>
 </html>

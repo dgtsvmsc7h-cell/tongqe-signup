@@ -2,17 +2,19 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#b6442c">
   <title>童趣探索館</title>
-  <link rel="icon" href="/assets/icon.png">
-  <link rel="preload" as="image" href="/assets/hero.webp">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" as="image" href="assets/hero.webp">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="signup">
   <main class="poster">
-    <h1><img src="/assets/hero.webp" width="1080" height="1025" alt="童趣探索館：熟悉的滋味，未完的童年"></h1>
+    <h1><img src="assets/hero.webp" width="1080" height="1025" alt="童趣探索館：熟悉的滋味，未完的童年"></h1>
 
     <section class="panel">
       <form id="form" novalidate>
@@ -36,6 +38,6 @@
 
     <p class="privacy">個資說明：你填寫的學號/工號與姓名，僅供主辦單位辦理本活動登錄使用。</p>
   </main>
-  <script type="module" src="/js/signup.js"></script>
+  <script type="module" src="js/signup.js"></script>
 </body>
 </html>

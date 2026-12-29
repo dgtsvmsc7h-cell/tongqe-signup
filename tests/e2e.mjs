@@ -10,14 +10,14 @@ const OUT = process.env.OUT ?? "/tmp";
 const PROJECT = "demo-tongqu";
 const PASSWORD = "correct-horse-battery";
 const EMAIL = "admin@tongqu-signup.firebaseapp.com";
-const root = fileURLToPath(new URL("../public", import.meta.url));
-const hosting = JSON.parse(await readFile(new URL("../firebase.json", import.meta.url))).hosting;
+const root = fileURLToPath(new URL("../docs", import.meta.url));
 const types = { html: "text/html", js: "text/javascript", css: "text/css", webp: "image/webp", png: "image/png", woff2: "font/woff2", txt: "text/plain" };
 
 const server = createServer(async (req, res) => {
   let path = new URL(req.url, "http://x").pathname;
-  for (const { key, value } of hosting.headers[0].headers) res.setHeader(key, value);
-  if (path === "/__/firebase/init.json") return res.end(JSON.stringify({ apiKey: "fake" }));
+  // 和 GitHub Pages 一樣，網站放在 /tongqe-signup/ 底下
+  if (!path.startsWith("/tongqe-signup/")) return res.writeHead(404).end();
+  path = path.slice("/tongqe-signup".length);
   if (path === "/") path = "/index.html";
   if (!path.includes(".")) path += ".html";
   try {
@@ -26,7 +26,7 @@ const server = createServer(async (req, res) => {
     res.end(body);
   } catch { res.writeHead(404).end(); }
 }).listen(0);
-const base = `http://localhost:${server.address().port}`;
+const base = `http://localhost:${server.address().port}/tongqe-signup`;
 
 const signUp = await fetch("http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake", {
   method: "POST", headers: { "Content-Type": "application/json" },

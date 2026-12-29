@@ -10,11 +10,15 @@ const MAX_NAME = 50;
 // 送出後沒收到回應的號碼：資料可能其實已經存好了
 const unconfirmed = new Set();
 
-/** 用網站伺服器的時間判斷是否截止，避免手機時間不準。真正的把關在 Firebase 規則。 */
-async function isClosed() {
+/**
+ * 用網站伺服器的時間判斷是否截止，避免手機時間不準。真正的把關在 Firebase 規則。
+ * refused：Firebase 剛拒絕了登錄。伺服器時間可能因快取慢幾分鐘，此時手機時間已截止也算。
+ */
+async function isClosed(refused = false) {
   let now = Date.now();
+  if (refused && now >= CLOSES_AT) return true;
   try {
-    const { headers } = await request(`/robots.txt?t=${now}`, { method: "HEAD" }, 5000);
+    const { headers } = await request(`robots.txt?t=${now}`, { method: "HEAD" }, 5000);
     now = Date.parse(headers.get("Date")) || now;
   } catch { /* 讀不到就用手機時間 */ }
   return now >= CLOSES_AT;
@@ -79,7 +83,7 @@ async function send(entry) {
       ? "此學號/工號已登錄過。剛才連線中斷前，資料可能已經登錄完成。"
       : "此學號/工號已登錄過");
   } else if (response.status === 403) {
-    if (await isClosed()) showResult("登錄已截止", false);
+    if (await isClosed(true)) showResult("登錄已截止", false);
     else $("form-error").textContent = "目前無法登錄，請洽現場工作人員。";
   } else {
     if (response.status >= 500) unconfirmed.add(entry.id);

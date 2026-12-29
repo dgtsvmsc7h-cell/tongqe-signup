@@ -1,4 +1,4 @@
-import { DOCUMENTS, FIRESTORE, postJson, request } from "./shared.js";
+import { API_KEY, DOCUMENTS, FIRESTORE, postJson, request } from "./shared.js";
 import { buildXlsx } from "./xlsx.js";
 
 // 不是密碼，也不是真實信箱：Firebase 後台專用帳號的固定名稱
@@ -17,15 +17,9 @@ let people = [];
 
 class SignInExpired extends Error {}
 
-async function apiKey() {
-  const { ok, body } = await request("/__/firebase/init.json");
-  if (!ok || !body?.apiKey) throw new Error("missing Firebase web app config");
-  return body.apiKey;
-}
-
 /** 密碼由 Firebase 檢查。成功時回傳空字串，否則回傳要顯示的訊息。 */
 async function signIn(password) {
-  const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(await apiKey())}`;
+  const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${API_KEY}`;
   const { ok, body } = await postJson(url, { email: ADMIN_EMAIL, password, returnSecureToken: true });
   if (ok) {
     token = body.idToken;
