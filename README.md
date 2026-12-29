@@ -12,7 +12,6 @@
 - `public/`：網站本身，由 Firebase Hosting 提供，沒有建置步驟。
 - `firestore.rules`：安全規則的備份，也供測試使用。**部署網站不會更新規則**，規則要在 Firebase 主控台發布。
 - `tests/e2e.mjs`：用真正的網頁和規則，在本機模擬器上測試。
-- `tools/subset-font.sh`：改了頁面文字後重新產生字型檔。
 
 名單和後台密碼只存在 Firebase，不要放進這個儲存庫。
 
@@ -35,7 +34,3 @@ firebase deploy --only hosting --project tongqu-signup
 ```sh
 firebase emulators:exec --config firebase.test.json --project demo-tongqu --only firestore,auth "node tests/e2e.mjs"
 ```
-
-## 授權
-
-粉圓字型（Huninn）採 SIL Open Font License，見 `public/assets/huninn-OFL.txt`。
