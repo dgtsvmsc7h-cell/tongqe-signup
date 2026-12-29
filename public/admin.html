@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#b6442c">
+  <title>登錄名單｜童趣探索館</title>
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+  <main>
+    <h1>童趣探索館登錄名單</h1>
+
+    <form class="panel" id="login" novalidate>
+      <div class="field">
+        <label for="password">後台密碼</label>
+        <input id="password" type="password" autocomplete="current-password" aria-describedby="login-error">
+        <p class="error" id="login-error" role="alert"></p>
+      </div>
+      <button id="login-button" type="submit">查看名單</button>
+    </form>
+
+    <section id="list" hidden>
+      <div class="toolbar">
+        <p class="count" id="count" role="status"></p>
+        <div class="actions">
+          <button id="refresh" type="button" class="quiet">重新整理</button>
+          <button id="export" type="button">匯出 Excel</button>
+        </div>
+      </div>
+      <p class="error" id="list-error" role="alert"></p>
+      <div class="field">
+        <label for="search">搜尋號碼或姓名</label>
+        <input id="search" type="search" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="sheet">
+        <table>
+          <thead><tr><th scope="col">學號/工號</th><th scope="col">姓名</th><th scope="col">登錄時間</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#b6442c">
+  <title>童趣探索館</title>
+  <link rel="icon" href="/assets/icon.png">
+  <link rel="preload" as="image" href="/assets/hero.webp">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="signup">
+  <main class="poster">
+    <h1><img src="/assets/hero.webp" width="1080" height="1025" alt="童趣探索館：熟悉的滋味，未完的童年"></h1>
+
+    <section class="panel">
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="person-id">學號/工號</label>
+          <input id="person-id" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="id-hint id-error">
+          <p class="hint" id="id-hint">學號：1 個英文字母加 7 個數字<br>工號：1 個英文字母加 9 個數字</p>
+          <p class="error" id="id-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="person-name">姓名</label>
+          <input id="person-name" type="text" autocomplete="off" spellcheck="false" enterkeyhint="send" aria-describedby="name-error">
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+        <button id="submit" type="submit">登錄</button>
+      </form>
+      <p class="result" id="result" tabindex="-1" role="status" hidden></p>
+      <noscript><p class="error">請開啟瀏覽器的 JavaScript 後再登錄。</p></noscript>
+    </section>
+
+    <p class="privacy">個資說明：你填寫的學號/工號與姓名，僅供主辦單位辦理本活動登錄使用。</p>
+  </main>
+  <script type="module" src="/js/signup.js"></script>
+</body>
+</html>

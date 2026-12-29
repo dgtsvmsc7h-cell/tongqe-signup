@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 只有後台專用帳號（用密碼登入）可以查看名單
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'password'
+        && request.auth.token.email == 'admin@tongqu-signup.firebaseapp.com';
+    }
+
+    // 台灣時間 2027/04/17 00:00（即 04/16 結束）起停止登錄
+    function isOpen() {
+      return request.time < timestamp.date(2027, 4, 16) + duration.value(16, 'h');
+    }
+
+    // 文件名稱就是大寫的學號（1 字母 + 7 數字）或工號（1 字母 + 9 數字）
+    match /registrations/{personId} {
+      allow read: if isAdmin();
+
+      // 只能新增；號碼已存在時視為修改，會被拒絕
+      allow create: if isOpen()
+        && personId.matches('^[A-Z]([0-9]{7}|[0-9]{9})$')
+        && request.resource.data.keys().hasOnly(['id', 'name', 'createdAt'])
+        && request.resource.data.keys().hasAll(['id', 'name', 'createdAt'])
+        && request.resource.data.id == personId
+        && request.resource.data.name is string
+        && request.resource.data.name.trim().size() > 0
+        && request.resource.data.name.size() <= 50
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+  }
+}

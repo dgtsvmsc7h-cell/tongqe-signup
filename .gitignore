@@ -1,0 +1,6 @@
+node_modules/
+.firebase/
+*.log
+*.xlsx
+*service-account*.json
+*firebase-adminsdk*.json
