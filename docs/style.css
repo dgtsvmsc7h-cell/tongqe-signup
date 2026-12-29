@@ -85,7 +85,15 @@ button:disabled { opacity: .65; cursor: default; }
 .poster h1 { line-height: 0; }
 .poster h1 img { display: block; width: 100%; height: auto; }
 .poster .panel { margin: 0 1rem; }
-.privacy { margin: 1rem 1.25rem 0; color: #fff3dc; font-size: .875rem; }
+/* 個資說明約 34 個字寬，字體隨螢幕寬度縮放，讓它在任何手機上都維持一行 */
+footer {
+  margin-top: 1rem;
+  color: #fff3dc;
+  font-size: min(.8125rem, calc((100vw - 1.75rem) / 34));
+  line-height: 1.9;
+  text-align: center;
+  white-space: nowrap;
+}
 
 .result {
   padding: 2.5rem 0;
